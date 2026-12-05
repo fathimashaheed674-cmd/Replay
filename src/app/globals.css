@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Replay Design System Colors */
+  --color-paper: #F3E9D7;
+  --color-paper-dark: #E8DBC2;
+  --color-ink: #2B1E16;
+  --color-vinyl: #1A1512;
+  --color-tomato: #D9482B;
+  --color-mustard: #E3A72F;
+  --color-olive: #6B7A3A;
+  --color-teal: #3F6B5E;
+  --color-clay: #A8654A;
+
+  /* Replay Typography */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-fraunces: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Hard Offset Shadows */
+  --shadow-hard: 4px 4px 0 #2B1E16;
+  --shadow-hard-lg: 6px 6px 0 #2B1E16;
+}
+
+/* Subtle paper-grain texture overlay (5% opacity, no gradients) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
