@@ -38,3 +38,19 @@ export interface TopTrack {
   plays: number;
   hours: number;
 }
+
+export interface MonthlyHoursPoint {
+  month: string;
+  hours: number;
+}
+
+export interface YearlyArtistRow {
+  year: string;
+  Other: number;
+  [artist: string]: string | number;
+}
+
+export interface ArtistsByYearResult {
+  artists: string[];
+  data: YearlyArtistRow[];
+}

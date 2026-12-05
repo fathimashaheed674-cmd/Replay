@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { ListeningOverTimeChart } from "@/components/ListeningOverTimeChart";
+import { TasteShiftsChart } from "@/components/TasteShiftsChart";
 import { VinylLogo } from "@/components/VinylLogo";
 import { useReplay } from "@/context/ReplayContext";
 import {
+  getArtistsByYear,
+  getMonthlyHours,
   getOverview,
   getTopArtists,
   getTopTracks,
@@ -63,6 +67,9 @@ export default function DashboardPage() {
     () => getTopTracks(entries, selectedYear, 10, rankBy),
     [entries, selectedYear, rankBy]
   );
+
+  const monthlyHours = useMemo(() => getMonthlyHours(entries), [entries]);
+  const artistsByYear = useMemo(() => getArtistsByYear(entries, 5), [entries]);
 
   if (entries.length === 0) {
     return null;
@@ -382,6 +389,18 @@ export default function DashboardPage() {
               </ol>
             )}
           </div>
+        </section>
+
+        {/* Taste over time charts */}
+        <section
+          aria-label="Taste over time"
+          className="flex flex-col gap-6 border-t-2 border-ink pt-6"
+        >
+          <ListeningOverTimeChart data={monthlyHours} />
+          <TasteShiftsChart
+            artists={artistsByYear.artists}
+            data={artistsByYear.data}
+          />
         </section>
       </div>
     </main>
