@@ -1,3 +1,4 @@
+import { UploadZone } from "@/components/UploadZone";
 import { VinylLogo } from "@/components/VinylLogo";
 
 export default function Home() {
@@ -35,17 +36,8 @@ export default function Home() {
                   browser, with no server upload and no login.
                 </p>
 
-                <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    className="cursor-pointer bg-tomato text-paper font-sans font-semibold text-base px-6 py-3.5 rounded-[12px] border-2 border-ink shadow-hard transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-                  >
-                    Try with sample data
-                  </button>
-
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink/75">
-                    Nothing leaves your device
-                  </span>
+                <div className="pt-2">
+                  <UploadZone />
                 </div>
               </div>
 

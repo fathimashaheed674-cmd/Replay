@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Mono, DM_Sans, Fraunces } from "next/font/google";
+import { ReplayProvider } from "@/context/ReplayContext";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -40,7 +41,7 @@ export default function RootLayout({
       <body className="min-h-full bg-paper text-ink font-sans selection:bg-mustard selection:text-ink">
         <div className="paper-grain" aria-hidden="true" />
         <div className="relative z-10 min-h-screen flex flex-col">
-          {children}
+          <ReplayProvider>{children}</ReplayProvider>
         </div>
       </body>
     </html>
